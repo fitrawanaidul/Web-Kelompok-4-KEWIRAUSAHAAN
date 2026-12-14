@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Info Mahasiswa: Info Magang, Part-Time, dan Lomba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/PlusJakartaSans.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --ink:#0D2233; --ink-2:#3F566A; --muted:#66798A;
+  --line:#DDE5EA; --line-strong:#C3CFD7;
+  --marine:#0F4C68; --marine-ink:#FFFFFF; --marine-soft:#E6EFF4;
+  --brass:#8F6310; --brass-soft:#F7EDD6; --green:#23745B; --ok:#1C7048;
+  --hero:#0B2A3D; --hero-ink:#EAF2F6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A1822; --surface:#11222F; --ink:#E8F0F4; --ink-2:#B7C6D1; --muted:#8FA3B1;
+    --line:#213445; --line-strong:#2F475A;
+    --marine:#69BADB; --marine-ink:#062030; --marine-soft:#16303F;
+    --brass:#E3B04B; --brass-soft:#35290F; --green:#5FCBA3; --ok:#5FCB97;
+    --hero:#07141D; --hero-ink:#EAF2F6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:500;margin:0;font-optical-sizing:auto;font-variation-settings:"SOFT" 100,"WONK" 1}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--marine)}
+:focus-visible{outline:3px solid var(--marine);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.hero{position:relative;background:var(--hero);color:var(--hero-ink);overflow:hidden;padding:calc(30px + env(safe-area-inset-top,0px)) 0 28px}
+.contours{position:absolute;right:-60px;top:0;width:min(760px,100%);height:100%;pointer-events:none}
+.contours path{fill:none;stroke:rgba(234,242,246,.11);stroke-width:1.2}
+.hero-in{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.brand h1{font-size:clamp(38px,7vw,64px);line-height:.98;letter-spacing:-.03em;font-weight:600}
+.brand p{margin:12px 0 0;max-width:44ch;color:rgba(234,242,246,.78);font-size:15.5px}
+.hero-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}
+.hero-link{display:inline-block;color:var(--hero-ink);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(234,242,246,.45)}
+.hero-link:hover{text-decoration-color:var(--hero-ink)}
+.view-switch{display:none;gap:4px;padding:4px;border:1px solid rgba(234,242,246,.24);border-radius:12px}
+.view-switch button{border:0;background:transparent;color:rgba(234,242,246,.82);padding:8px 14px;border-radius:9px;font-weight:500;font-size:14px}
+.view-switch button[aria-current="page"]{background:var(--hero-ink);color:var(--hero)}
+.badge{background:var(--brass);color:#fff;border-radius:999px;font-size:12px;font-weight:600;padding:1px 7px;margin-left:6px}
+.view-switch .badge{color:#1b1200;background:#E3B04B}
+.searchbar{position:relative;z-index:1;margin-top:24px;max-width:620px}
+.searchbar svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.searchbar input{width:100%;padding:14px 16px 14px 46px;border-radius:12px;border:1px solid transparent;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.searchbar input::placeholder{color:var(--muted)}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:120px}
+body.view-b .searchbar,body.view-b .rail{display:none}
+.rail{margin-bottom:4px}
+.f-group{margin-bottom:12px}
+.f-title{font:600 13px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--muted);margin:0 0 8px;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#tabs{display:flex;gap:4px;padding:4px;background:var(--marine-soft);border-radius:12px}
+#tabs button{flex:1;display:flex;justify-content:center;border:0;background:transparent;padding:9px 4px;border-radius:9px;font-weight:500;font-size:14px;color:var(--ink-2)}
+#tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(13,34,51,.14)}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+#chips button{flex:none;border:1px solid var(--line-strong);background:var(--surface);padding:6px 13px;border-radius:999px;font-size:13.5px;color:var(--ink-2)}
+#chips button[aria-pressed="true"]{background:var(--marine);border-color:var(--marine);color:var(--marine-ink);font-weight:600}
+.n{display:none}
+
+/* Daftar */
+.count{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.group{font-size:23px;line-height:1.2;font-weight:600;letter-spacing:-.015em;margin:24px 0 3px}
+.group-note{margin:0 0 12px;color:var(--muted);font-size:13.5px;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) auto;border-top:1px solid var(--line);cursor:pointer}
+.item:first-child{border-top:0}
+.item:hover{background:var(--marine-soft)}
+.item.urgent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass)}
+.when{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:16px 6px;border-right:1px solid var(--line)}
+.when .num{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:600;font-size:30px;line-height:1;color:var(--ink)}
+.when .num.txt{font-size:19px;line-height:1.1}
+.when small{font-size:12px;line-height:1.25;color:var(--muted)}
+.item.urgent .when .num{color:var(--brass)}
+.info{min-width:0;padding:14px 8px 14px 16px}
+.kind{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.kind i{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.k-Magang{--k:var(--marine)}
+.k-Part-time{--k:var(--brass)}
+.k-Lomba{--k:var(--green)}
+.k-Lowongan{--k:var(--brass)}
+.k-Instansi{--k:var(--marine)}
+.info h3{font-size:19px;line-height:1.24;font-weight:600;letter-spacing:-.01em;margin:5px 0 4px}
+.open{all:unset;cursor:pointer}
+.open:focus-visible{outline:3px solid var(--marine);outline-offset:3px;border-radius:4px}
+.org{font-size:14.5px;color:var(--ink-2)}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:6px;font-size:13px;color:var(--muted)}
+.line span{display:inline-flex;align-items:center;gap:5px}
+.ver{color:var(--ok);font-weight:600}
+.ver.no{color:var(--muted);font-weight:500}
+.side{padding:12px 12px 0 0}
+.save{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-strong);background:transparent;border-radius:50%;color:var(--ink-2)}
+.save[aria-pressed="true"]{background:var(--marine);border-color:var(--marine);color:var(--marine-ink)}
+.save[aria-pressed="true"] svg{fill:currentColor}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.acct:first-child{border-top:0}
+.acct:hover{background:var(--marine-soft)}
+.acct svg{flex:none;color:var(--muted)}
+.a-handle{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:600;font-size:19px;letter-spacing:-.01em;margin:4px 0 2px;overflow-wrap:anywhere}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-2);background:var(--surface);border:1px dashed var(--line-strong);border-radius:14px;margin-top:14px}
+.empty .btn{display:inline-block;flex:none;margin-top:12px}
+.note{font-size:12.5px;color:var(--muted);margin:26px 0 0;max-width:62ch}
+
+/* Navigasi bawah (seluler) */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom button{flex:1;border:0;background:transparent;padding:14px 0;font-weight:600;font-size:14.5px;color:var(--muted)}
+nav.bottom button[aria-current="page"]{color:var(--marine)}
+
+/* Panel rincian */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,18,28,.52);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.overlay.open{visibility:visible;opacity:1}
+.drawer{width:100%;max-height:92vh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(28px);transition:transform .24s ease;outline:none}
+.overlay.open .drawer{transform:none}
+.d-top{display:flex;justify-content:space-between;align-items:center}
+.close{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line-strong);background:transparent;border-radius:10px;color:var(--ink-2)}
+.drawer h2{font-size:31px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:14px 0 8px}
+.d-org{font-size:15.5px;color:var(--ink-2)}
+.d-loc{display:flex;align-items:center;gap:5px;font-size:13.5px;color:var(--muted);margin-top:3px}
+.sched{margin-top:20px;padding:12px 14px;border-radius:10px;background:var(--brass-soft);border-left:3px solid var(--brass);font-size:14.5px}
+.sched.on{background:var(--marine-soft);border-left-color:var(--marine)}
+.sched b{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:2px}
+.facts{margin:16px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts dt{color:var(--muted);font-size:13.5px}
+.facts dd{margin:0}
+.drawer h4{font:600 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;margin:22px 0 6px}
+.drawer p{margin:0;font-size:15px;color:var(--ink-2)}
+.drawer ul{margin:0;padding-left:20px;font-size:15px;color:var(--ink-2)}
+.drawer li{margin:4px 0}
+.warn{margin-top:20px;padding:10px 12px;border-left:3px solid var(--line-strong);background:var(--bg);font-size:13.5px;color:var(--ink-2)}
+.actions{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));display:flex;gap:10px;margin:18px -20px calc(-24px - env(safe-area-inset-bottom,0px));padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.btn{flex:1;border-radius:11px;padding:13px 14px;border:1px solid var(--line-strong);background:transparent;font-weight:600;font-size:15px;color:var(--ink)}
+.btn.primary{background:var(--marine);border-color:var(--marine);color:var(--marine-ink)}
+.link-btn{border:0;background:none;padding:4px 0;margin-top:14px;font-size:13.5px;color:var(--muted);text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+@media (min-width:600px){
+  .item{grid-template-columns:104px minmax(0,1fr) auto}
+  .when .num{font-size:34px}
+  .when .num.txt{font-size:21px}
+  .info{padding:18px 12px 18px 20px}
+  .acct{padding:16px 20px}
+  .side{padding:16px 18px 0 0}
+}
+@media (min-width:760px){
+  .view-switch{display:flex}
+  nav.bottom{display:none}
+  .layout{padding-bottom:72px}
+  .toast{bottom:28px}
+}
+@media (min-width:900px){
+  .layout{grid-template-columns:248px minmax(0,1fr);column-gap:44px;padding-top:34px}
+  body.view-b .layout{grid-template-columns:minmax(0,780px)}
+  .rail{position:sticky;top:20px;align-self:start;margin:0}
+  .f-group{margin-bottom:26px}
+  .f-title{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin-bottom:6px}
+  #tabs,#chips{flex-direction:column;gap:1px;padding:0;margin:0;background:none;overflow:visible;border-radius:0}
+  #tabs button,#chips button{display:flex;justify-content:space-between;align-items:center;width:100%;flex:none;text-align:left;border:0;border-left:2px solid transparent;border-radius:0 8px 8px 0;background:transparent;box-shadow:none;padding:8px 12px;font-size:14.5px;font-weight:400;color:var(--ink-2)}
+  #tabs button:hover,#chips button:hover{background:var(--marine-soft)}
+  #tabs button[aria-selected="true"],#chips button[aria-pressed="true"]{background:var(--marine-soft);border-left-color:var(--marine);color:var(--marine);font-weight:600;box-shadow:none}
+  .n{display:inline;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400}
+  .count{margin-top:0}
+  .group:first-of-type{margin-top:14px}
+  .overlay{align-items:stretch;justify-content:flex-end}
+  .drawer{width:520px;max-height:none;height:100%;border-radius:0;padding:28px 32px 32px;transform:translateX(36px)}
+  .actions{bottom:-32px;margin:18px -32px -32px;padding:16px 32px 24px}
+}
+@media (prefers-reduced-motion: reduce){.overlay,.drawer,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="contours" viewBox="0 0 760 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path d="M0 250 C120 190 210 290 340 225 S560 150 760 215"/>
+    <path d="M0 225 C120 165 210 265 340 200 S560 125 760 190"/>
+    <path d="M0 200 C120 140 210 240 340 175 S560 100 760 165"/>
+    <path d="M0 175 C120 115 210 215 340 150 S560 75 760 140"/>
+    <path d="M0 150 C120 90 210 190 340 125 S560 50 760 115"/>
+    <path d="M0 125 C120 65 210 165 340 100 S560 25 760 90"/>
+    <path d="M0 100 C120 40 210 140 340 75 S560 0 760 65"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="brand">
+        <h1>Info Mahasiswa</h1>
+        <p>Magang, part-time, dan lomba untuk mahasiswa Sulawesi Tenggara, diurutkan dari jadwal terdekat.</p>
+        <div class="hero-links">
+          <a class="hero-link" href="umkm.html">Punya lowongan? Pasang lewat dasbor UMKM</a>
+          <a class="hero-link" href="naikkelas.html">Pemilik usaha? Coba Digitalisasi UMKM</a>
+        </div>
+      </div>
+      <div class="view-switch" role="group" aria-label="Tampilan">
+        <button data-view="A" aria-current="page">Jelajah</button>
+        <button data-view="B">Tersimpan<span class="badge cnt" hidden>0</span></button>
+        <button data-view="C">Instagram</button>
+      </div>
+    </div>
+    <div class="searchbar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari posisi, lomba, penyelenggara" aria-label="Cari peluang" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="rail" aria-label="Filter">
+    <div class="f-group">
+      <h2 class="f-title">Kategori</h2>
+      <div role="tablist" id="tabs" aria-label="Kategori"></div>
+    </div>
+    <div class="f-group">
+      <h2 class="f-title">Jurusan</h2>
+      <div id="chips" aria-label="Filter jurusan"></div>
+    </div>
+  </aside>
+  <main id="list" aria-live="polite"></main>
+</div>
+
+<nav class="bottom" aria-label="Tampilan">
+  <button data-view="A" aria-current="page">Jelajah</button>
+  <button data-view="B">Tersimpan<span class="badge cnt" hidden>0</span></button>
+  <button data-view="C">Instagram</button>
+</nav>
+<div class="overlay" id="ov"><aside class="drawer" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" tabindex="-1"></aside></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var TYPES=["Semua","Magang","Part-time","Lomba"];
+var MAJORS=["Semua jurusan","Matematika","Informatika","Ekonomi","Perikanan","Pertanian","Desain","Teknik"];
+var CHECKED="12 Desember 2026";
+var DATA=[{"id": 1, "t": "Magang", "title": "Magang Pelajar dan Mahasiswa Bank Indonesia", "org": "Bank Indonesia, Perwakilan Sulawesi Tenggara", "loc": "Kendari", "maj": ["Ekonomi", "Matematika", "Informatika"], "v": true, "pay": "Insentif; besaran mengikuti ketentuan BI", "dur": "1–6 bulan", "desc": "Program magang Bank Indonesia untuk mahasiswa. Penempatan di kantor perwakilan daerah bergantung kebutuhan unit kerja, jadi tanyakan ketersediaan di KPwBI Sulawesi Tenggara. Dalam setahun ada empat periode penerimaan (per triwulan).", "req": ["Mahasiswa aktif D3/D4/S1 (batas minimal semester mengikuti ketentuan program)", "Surat pengantar kampus dan proposal dikirim ke magang@bi.go.id", "Fotokopi transkrip nilai terakhir", "Fotokopi buku rekening tabungan pribadi"], "url": "https://www.bi.go.id/id/karier/internship-program.aspx", "src": "bi.go.id (halaman resmi Program Magang)", "ig": [], "chip": "Des", "chip_sub": "info Tw I", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Belum ada tanggal pasti. Penerimaan per triwulan; informasi Triwulan I diberitakan sekitar Desember", "group": "Perkiraan jadwal berikutnya"}, {"id": 8, "t": "Lomba", "title": "INJECTION: LKTI dan Esai COC Fest", "org": "HMJ Kimia FMIPA Universitas Halu Oleo", "loc": "Kendari / Nasional", "maj": ["Semua"], "v": true, "pay": "Trofi, medali, sertifikat, merchandise, uang pembinaan", "dur": "Tim 2–3 orang", "desc": "Science Project Competition kategori LKTI dan esai untuk mahasiswa aktif se-Indonesia. Edisi 2026 (Part VIII) bertema kreativitas dan inovasi mahasiswa menuju Indonesia Emas 2045.", "req": ["Mahasiswa aktif", "Tim 2–3 orang", "Biaya edisi 2026: mulai Rp40.000 (gelombang 1), Rp60.000 (gel. 2), Rp80.000 (gel. 3)", "Pendaftaran edisi 2026 lewat cocfest.netlify.app"], "url": "https://infolomba.id/info-injection-part-viii--coc-fest-2026-1518", "src": "infolomba.id (info penyelenggara HMJ Kimia UHO)", "ig": ["injection2026", "cocfest_uho", "hmjkimiafmipa.uho"], "chip": "Jan–Mar", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi 2027 belum diumumkan. Pola edisi 2026: gelombang 1 (1–25 Jan), gelombang 2 (26 Jan–19 Feb), gelombang 3 (20 Feb–17 Mar)", "group": "Perkiraan jadwal berikutnya"}, {"id": 12, "t": "Magang", "title": "Magang MAGENTA BUMN: PT Pegadaian", "org": "PT Pegadaian (Persero), cabang sesuai penempatan", "loc": "Cabang Pegadaian (cek penempatan Sultra)", "maj": ["Semua"], "v": true, "pay": "Sertifikat magang; uang saku tidak tertera di sumber", "dur": "3–6 bulan, bergantung batch", "desc": "Program nasional MAGENTA BUMN yang menempatkan peserta di berbagai kantor cabang Pegadaian. Ini bukan program khusus Sultra, jadi cek apakah ada penempatan di Sulawesi Tenggara pada tiap batch.", "req": ["Mahasiswa aktif D3/D4/S1 semester 5 ke atas (batch Juli 2026 mensyaratkan semester 7)", "Atau fresh graduate dengan masa kelulusan maksimal 2 tahun", "Latar belakang pendidikan sesuai posisi", "CV, KTP, transkrip nilai; ijazah atau SKL bagi lulusan"], "url": "https://www.asatunews.co.id/pegadaian-magang-magenta-mahasiswa", "src": "asatunews.co.id dan serambinews.com (pemberitaan jadwal 2026)", "ig": [], "chip": "Mar–Jul", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi 2027 belum diumumkan. Pola 2026: 25–29 Maret, 1–3 Juni, dan 10–12 Juli, semuanya daring lewat magentaku.id", "group": "Perkiraan jadwal berikutnya"}, {"id": 9, "t": "Lomba", "title": "LKTIN Fakultas Teknik UHO", "org": "Fakultas Teknik Universitas Halu Oleo", "loc": "Kendari / Daring", "maj": ["Teknik", "Perikanan"], "v": true, "pay": "Total hadiah Rp20.000.000 (edisi 2026)", "dur": "Tim; bertahap abstrak lalu paper", "desc": "Lomba karya tulis ilmiah nasional untuk mahasiswa D3/D4/S1 se-Indonesia. Edisi 2026 bertema transformasi teknologi berkelanjutan: energi, infrastruktur cerdas, dan teknologi kelautan untuk kawasan pesisir dan perdesaan.", "req": ["Mahasiswa aktif D3/D4/S1", "Pendaftaran gratis (edisi 2026)", "Tahap abstrak lalu penilaian paper"], "url": "https://infolomba.id/info-lktin-ft-uho-1703", "src": "infolomba.id dan durasitimes.com (pemberitaan finalis 2026)", "ig": ["lktin.ft.uho"], "chip": "Apr", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi 2027 belum diumumkan. Edisi 2026: pendaftaran dan pengumpulan abstrak Gelombang 2 pada 19–25 April 2026", "group": "Perkiraan jadwal berikutnya"}, {"id": 10, "t": "Lomba", "title": "PAMER: Pekan Matematika Kreatif Se-Indonesia", "org": "HMJ Pendidikan Matematika FKIP UHO", "loc": "Kendari / Nasional", "maj": ["Matematika"], "v": true, "pay": "Hadiah mengikuti panduan lomba", "dur": "Beberapa cabang lomba", "desc": "Rangkaian lomba matematika dari UHO. Cabang pada Season XVIII mencakup Olimpiade Matematika, Lomba Cerdas Cermat, Literasi Matematika, Karya Tulis Ilmiah, Microteaching, Projek Matematika, Video Edukatif, dan Esai Matematika. Jenjang peserta SD sampai mahasiswa, jadi cek cabang khusus mahasiswa.", "req": ["Pilih cabang lomba sesuai jenjang mahasiswa", "Biaya pendaftaran edisi 2025 mulai Rp0", "Ikuti pengumuman di Instagram @pamer.uho dan situs hmjpendmatuho.org", "Surel panitia: pamer.uho18@gmail.com"], "url": "https://infolomba.id/info-pamer-seindonesia-660", "src": "infolomba.id (info penyelenggara HMJ Pend. Matematika UHO)", "ig": ["pamer.uho", "hmj.pend.matematika.uho"], "chip": "Mei–Jul", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi terbaru yang terverifikasi: Season XVIII, pendaftaran 29 Mei–5 Juli 2025, pelaksanaan 14–20 Juli 2025. Jadwal edisi berikutnya belum terverifikasi", "group": "Perkiraan jadwal berikutnya"}, {"id": 11, "t": "Lomba", "title": "Kompetisi Opini Ilmiah Forkestra", "org": "Forum Ekonomi Sulawesi Tenggara (Forkestra)", "loc": "Daring", "maj": ["Ekonomi"], "v": true, "pay": "Hadiah hingga Rp20 juta; total hadiah disebut ratusan juta rupiah", "dur": "Individu atau tim maks. 2 orang", "desc": "Lomba opini ilmiah gratis dalam rangka Forum Ekonomi Sulawesi Tenggara, dengan kategori mahasiswa dan umum. Tema: gagasan pembangunan ekonomi Sultra yang inklusif, mandiri, dan berdaya saing global.", "req": ["Pilih kategori mahasiswa", "Individu atau tim maksimal 2 orang", "Pendaftaran dan pengumpulan karya secara daring"], "url": "https://www.kabarlomba.com/2026/06/lomba-opini-ilmiah-forkestra-2026-total.html", "src": "kabarlomba.com (info lomba Forkestra 2026)", "ig": [], "chip": "Jun–Agu", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi 2027 belum diumumkan. Pendaftaran edisi 2026 ditutup 14 Agustus 2026", "group": "Perkiraan jadwal berikutnya"}, {"id": 2, "t": "Magang", "title": "Magang Mahasiswa Ombudsman RI Perwakilan Sultra", "org": "Ombudsman RI Perwakilan Sulawesi Tenggara", "loc": "Kendari", "maj": ["Semua"], "v": true, "pay": "Tidak dipublikasikan di sumber", "dur": "Mengikuti ketentuan kampus", "desc": "Kantor Perwakilan Ombudsman RI Sultra menerima peserta magang dari mahasiswa Universitas Halu Oleo dan siswa SMK pada 2025. Cocok untuk mahasiswa yang ingin belajar tentang pengawasan pelayanan publik.", "req": ["Mahasiswa aktif (peserta 2025 berasal dari UHO)", "Prosedur pengajuan: konfirmasi langsung ke kantor perwakilan"], "url": "https://ombudsman.go.id/news/download/pwk--ombudsman-sulawesi-tenggara-secara-resmi-menerima-peserta-magang-tahun-2025-", "src": "ombudsman.go.id (berita resmi, 21 Juli 2025)", "ig": [], "chip": "Jul", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Belum diumumkan. Peserta edisi 2025 diterima pada 21 Juli 2025", "group": "Perkiraan jadwal berikutnya"}, {"id": 13, "t": "Lomba", "title": "Sayembara Arsitektur dan Lomba Sketsa Mahasiswa se-Sultra", "org": "Ikatan Arsitek Indonesia (IAI) Provinsi Sulawesi Tenggara", "loc": "Kendari", "maj": ["Desain", "Teknik"], "v": true, "pay": "Tidak dirinci di sumber", "dur": "Bagian dari rangkaian acara Rakerprov", "desc": "Rangkaian lomba dalam Rakerprov IAI Sultra 2025 bertema identitas lokal dalam ruang hidup baru, termasuk sayembara arsitektur dan lomba sketsa tingkat mahasiswa se-Sultra. Peserta edisi 2025 berasal dari UM Kendari, UHO, dan Universitas Nahdlatul Ulama.", "req": ["Mahasiswa dari kampus di Sultra (edisi 2025)", "Ketentuan teknis diumumkan panitia IAI Sultra"], "url": "https://www.terassultra.com/iai-sultra-gelar-rakerprov-dan-lomba-arsitektur-di-kendari/", "src": "terassultra.com (berita Rakerprov IAI Sultra, 25 Oktober 2025)", "ig": [], "chip": "Okt", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Belum ada info edisi berikutnya. Edisi 2025 dimulai 24 Oktober 2025 bersama Rakerprov IAI Sultra", "group": "Perkiraan jadwal berikutnya"}, {"id": 14, "t": "Lomba", "title": "E-SCOPE: English Student Competition UIN Kendari", "org": "HMPS Tadris Bahasa Inggris UIN Kendari", "loc": "Kendari / Daring nasional", "maj": ["Semua"], "v": true, "pay": "Tidak dirinci di sumber", "dur": "2 hari (Volume IV)", "desc": "Kompetisi bahasa Inggris dengan dua jalur: luring tingkat Provinsi Sultra untuk jenjang SMP dan SMA, serta daring tingkat nasional. Cabang daring Volume IV: creative poster competition, public speaking university, dan essay live writing competition.", "req": ["Cek jenjang peserta tiap cabang daring pada panduan panitia", "Cabang luring ditujukan untuk SMP dan SMA"], "url": "https://kendariinfo.com/4-cabang-lomba-dipertandingkan-ini-daftar-juara-e-scope-iv-uin-kendari/", "src": "kendariinfo.com (laporan E-SCOPE IV)", "ig": [], "chip": "Nov", "chip_sub": "perkiraan", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Volume V belum diumumkan. Volume IV berlangsung 13–14 November 2026", "group": "Perkiraan jadwal berikutnya"}, {"id": 3, "t": "Magang", "title": "Magang Mahasiswa Bank Sultra (jalur kerja sama kampus)", "org": "PT Bank Pembangunan Daerah Sulawesi Tenggara (Bank Sultra)", "loc": "Kendari", "maj": ["Ekonomi", "Matematika", "Informatika"], "v": true, "pay": "Tidak dipublikasikan di sumber", "dur": "Mengikuti perjanjian kerja sama", "desc": "Bank Sultra menandatangani MoU program magang mahasiswa dengan sebuah kampus di Sultra (diberitakan 27 Agustus 2026 di situs Prodi Manajemen UM Buton). Tanyakan ke bagian kerja sama kampusmu apakah ada skema serupa.", "req": ["Mahasiswa dari kampus yang bermitra", "Detail seleksi mengikuti ketentuan kampus dan bank"], "url": "https://manajemen.umbuton.ac.id/en/news/news-4-penandatanganan-mou-dengan-bank-sultra-untuk-program-magang-mahasiswa", "src": "manajemen.umbuton.ac.id (berita kampus)", "ig": [], "chip": "Kampus", "chip_sub": "via MoU", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Tidak ada jadwal terbuka. Pendaftaran melalui kampus yang punya kerja sama", "group": "Pantau berkala"}, {"id": 4, "t": "Magang", "title": "Internship Part Engineer", "org": "Indonesia Equipment Centre", "loc": "Kendari", "maj": ["Teknik"], "v": false, "pay": "Tidak ditampilkan", "dur": "Tidak ditampilkan (tercatat Full time)", "desc": "Melakukan pengukuran, penimbangan, dan dokumentasi part di Kendari.", "req": ["Lihat detail lengkap di halaman lowongan"], "url": "https://id.jobstreet.com/id/magang-teknik-sipil-jobs/in-Kendari-Sulawesi-Tenggara", "src": "Jobstreet (daftar magang Teknik di Kendari)", "ig": [], "chip": "Cek", "chip_sub": "Jobstreet", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Tidak tertera. Listing terlihat di Jobstreet pada Oktober 2026", "group": "Pantau berkala"}, {"id": 5, "t": "Part-time", "title": "Tenaga Swakelola dan Social Media Specialist", "org": "Bank Indonesia, Perwakilan Sulawesi Tenggara", "loc": "Kendari", "maj": ["Desain", "Ekonomi"], "v": true, "pay": "Tidak ditampilkan", "dur": "Kontrak swakelola", "desc": "KPwBI Sultra membuka rekrutmen tenaga swakelola untuk menunjang program dan agenda strategis di Sultra, termasuk posisi social media specialist. Perhatikan syarat pendidikan dan pengalaman pada pengumuman asli.", "req": ["Berkas lamaran diserahkan langsung ke KPwBI Sulawesi Tenggara di Kendari", "Syarat lengkap tercantum pada pengumuman sumber"], "url": "https://pojoksatu.id/edugov/lowongan-kerja-bi-sultra-2026-tenaga-ahli-dan-social-media-specialist-dibutuhkan", "src": "pojoksatu.id (pemberitaan rekrutmen BI Sultra 2026)", "ig": [], "chip": "Cek", "chip_sub": "info resmi", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Tidak tertera di ringkasan. Cek pengumuman asli untuk tenggat", "group": "Pantau berkala"}, {"id": 6, "t": "Part-time", "title": "Teknisi Kendari (Paruh Waktu)", "org": "Lihat halaman Jobstreet", "loc": "Kendari", "maj": ["Teknik"], "v": false, "pay": "Tidak ditampilkan", "dur": "Paruh waktu", "desc": "Posisi teknisi paruh waktu di Kota Kendari. Tidak harus memiliki pengalaman bekerja.", "req": ["Berdomisili di Kota Kendari", "Pengalaman kerja tidak wajib"], "url": "https://id.jobstreet.com/id/magang-jobs/in-Kendari-Sulawesi-Tenggara", "src": "Jobstreet (daftar magang di Kendari)", "ig": [], "chip": "Cek", "chip_sub": "Jobstreet", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Tidak tertera. Listing terlihat di Jobstreet pada Desember 2026", "group": "Pantau berkala"}, {"id": 7, "t": "Part-time", "title": "Tentor/Guru Matematika di Kendari", "org": "Brain Academy (Ruangguru) Kendari dan bimbel lokal", "loc": "Kendari", "maj": ["Matematika"], "v": false, "pay": "Tidak ditampilkan", "dur": "Tanyakan skema paruh waktu", "desc": "Posisi Master Teacher Matematika Brain Academy Kendari pernah dibuka di Glints (berstatus ditutup, full-time, minimal S1). Lowongan guru Matematika dan Informatika di Kendari juga sempat muncul di Glints pada Juli 2026. Mahasiswa dapat menanyakan skema paruh waktu langsung ke lembaga.", "req": ["Pantau halaman lowongan secara berkala", "Persyaratan mengikuti lowongan terbaru"], "url": "https://glints.com/id/opportunities/jobs/master-teacher-matematika-brain-academy-kendari/ca16f22b-76de-450a-a3f3-1180c24fe513", "src": "Glints (lowongan Brain Academy Kendari)", "ig": [], "chip": "Cek", "chip_sub": "Glints", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Tidak ada lowongan terbuka yang terkonfirmasi. Pantau berkala", "group": "Pantau berkala"}, {"id": 15, "t": "Lomba", "title": "Lomba Lagu Daerah Tingkat Mahasiswa se-Sultra", "org": "UPTD Museum dan Taman Budaya Provinsi Sulawesi Tenggara", "loc": "Sulawesi Tenggara", "maj": ["Semua"], "v": true, "pay": "Tidak dirinci di sumber", "dur": "Satu hari (edisi 2024)", "desc": "Lomba menyanyi lagu daerah untuk mahasiswa se-Sultra yang bertujuan melestarikan budaya daerah dan menggali potensi seni generasi muda. Pada edisi 2024, juara 2 membawakan lagu daerah Tolaki.", "req": ["Mahasiswa dari kampus di Sultra", "Membawakan lagu daerah"], "url": "https://iainkendari.ac.id/content/detail/mahasiswa_febi_iain_kendari_raih_juara_2", "src": "iainkendari.ac.id (berita juara lomba, Juli 2024)", "ig": [], "chip": "Pantau", "chip_sub": "berkala", "chip_text": true, "urgent": false, "closed": false, "open": false, "batas": "Edisi terverifikasi: 13 Juli 2024. Belum ada informasi edisi berikutnya", "group": "Pantau berkala"}];
+var ACCOUNTS=[{"h": "loker_kendari", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "INFO LOKER SULTRA. Media lokal seperti Tribun Sultra rutin mengutip postingannya sepanjang 2026."}, {"h": "lokerkendari1", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "Media informasi lowongan kerja se-Kota Kendari, diperbarui setiap hari."}, {"h": "lokerkendari.ss", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "Info lowongan kerja dan berita dunia kerja Kota Kendari."}, {"h": "lokersultraid.top", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "Lowongan Sulawesi Tenggara: full time, part time, magang, dan info job fair."}, {"h": "loker.kendari", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "Lowongan kerja Kendari dan Sultra."}, {"h": "lokerkendari_official", "g": "Info lowongan dan magang", "k": "Lowongan", "kl": "Lowongan", "d": "Lowongan kerja Kendari Sultra. Menerima kiriman info loker lewat DM."}, {"h": "lktin.ft.uho", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "LKTIN Fakultas Teknik UHO, lomba karya tulis ilmiah nasional."}, {"h": "pamer.uho", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "PAMER, Pekan Matematika Kreatif Se-Indonesia dari UHO."}, {"h": "hmj.pend.matematika.uho", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "HMJ Pendidikan Matematika FKIP UHO, penyelenggara PAMER."}, {"h": "injection2026", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "INJECTION Science Project Competition, LKTI dan esai mahasiswa."}, {"h": "cocfest_uho", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "Color of Chemistry Festival, acara induk INJECTION."}, {"h": "hmjkimiafmipa.uho", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Lomba", "d": "HMJ Kimia FMIPA UHO, penyelenggara INJECTION."}, {"h": "infolomba", "g": "Penyelenggara lomba", "k": "Lomba", "kl": "Agregator", "d": "Agregator lomba nasional. Situs infolomba.id punya filter lokasi Sulawesi Tenggara dan peserta mahasiswa."}, {"h": "ojk_sultra", "g": "Instansi dan kampus", "k": "Instansi", "kl": "Instansi", "d": "OJK Sulawesi Tenggara. Memakai Instagram untuk lomba dan kegiatan literasi keuangan."}, {"h": "unsultraofficial", "g": "Instansi dan kampus", "k": "Instansi", "kl": "Kampus", "d": "Akun resmi Universitas Sulawesi Tenggara."}];
+var GNOTE={
+  "Batas daftar terdekat":"Pendaftaran terbuka dengan tanggal tutup yang pasti.",
+  "Perkiraan jadwal berikutnya":"Belum ada pengumuman resmi. Perkiraan memakai pola edisi sebelumnya.",
+  "Pantau berkala":"Tidak ada jadwal tetap. Cek sumbernya secara berkala.",
+  "Sudah ditutup":"Batas pendaftaran sudah lewat."
+};
+var st={type:"Semua",maj:"Semua jurusan",q:"",view:"A",saved:{},last:null};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var I_MARK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+var I_PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+var I_OK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>';
+var I_EXT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+var I_X='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("show")},1600)}
+function inMaj(o,m){return m==="Semua jurusan"||o.maj.indexOf(m)>=0||o.maj.indexOf("Semua")>=0}
+function base(o,skip){
+  if(skip!=="type"&&st.type!=="Semua"&&o.t!==st.type)return false;
+  if(skip!=="maj"&&!inMaj(o,st.maj))return false;
+  var q=st.q.trim().toLowerCase();
+  if(q&&(o.title+" "+o.org).toLowerCase().indexOf(q)<0)return false;
+  return true;
+}
+function count(skip,fn){return DATA.filter(function(o){return base(o,skip)&&fn(o)}).length}
+function drawFilters(){
+  $("tabs").innerHTML=TYPES.map(function(x){
+    var n=count("type",function(o){return x==="Semua"||o.t===x});
+    return '<button role="tab" data-t="'+x+'" aria-selected="'+(st.type===x)+'"><span>'+x+'</span><span class="n">'+n+'</span></button>';
+  }).join("");
+  $("chips").innerHTML=MAJORS.map(function(x){
+    var n=count("maj",function(o){return inMaj(o,x)});
+    return '<button data-m="'+x+'" aria-pressed="'+(st.maj===x)+'"><span>'+x+'</span><span class="n">'+n+'</span></button>';
+  }).join("");
+}
+function row(o){
+  return '<article class="item'+(o.urgent?' urgent':'')+'" data-id="'+o.id+'">'+
+  '<div class="when"><span class="num'+(o.chip_text?' txt':'')+'">'+esc(o.chip)+'</span><small>'+esc(o.chip_sub)+'</small></div>'+
+  '<div class="info"><span class="kind k-'+o.t+'"><i></i>'+o.t+'</span>'+
+  '<h3><button class="open" data-id="'+o.id+'">'+esc(o.title)+'</button></h3>'+
+  '<div class="org">'+esc(o.org)+'</div>'+
+  '<div class="line"><span>'+I_PIN+esc(o.loc)+'</span><span class="ver'+(o.v?'':' no')+'">'+(o.v?I_OK+'Terverifikasi':'Belum diverifikasi')+'</span></div></div>'+
+  '<div class="side"><button class="save" data-s="'+o.id+'" aria-pressed="'+(!!st.saved[o.id])+'" aria-label="Simpan '+esc(o.title)+'">'+I_MARK+'</button></div></article>';
+}
+function savedCount(){return Object.keys(st.saved).filter(function(k){return st.saved[k]}).length}
+function listHtml(){
+  var items=DATA.filter(function(o){return st.view==="A"?base(o,""):st.saved[o.id]});
+  var h=st.view==="B"?'<p class="count">Peluang yang kamu simpan</p>':'<p class="count">'+items.length+' peluang ditemukan</p>';
+  if(!items.length){
+    h+='<div class="empty">'+(st.view==="B"
+      ?'Belum ada yang disimpan. Ketuk ikon penanda pada baris untuk menyimpan peluang.'
+      :'Tidak ada hasil. Ubah kategori, jurusan, atau kata kunci.<br><button class="btn" data-reset="1">Atur ulang filter</button>')+'</div>';
+  } else {
+    var cur=null;
+    items.forEach(function(o){
+      if(o.group!==cur){
+        if(cur!==null)h+='</div></section>';
+        cur=o.group;
+        h+='<section><h2 class="group">'+esc(cur)+'</h2><p class="group-note">'+esc(GNOTE[cur]||"")+'</p><div class="panel">';
+      }
+      h+=row(o);
+    });
+    h+='</div></section>';
+  }
+  h+='<p class="note">Data dari sumber publik, dicek terakhir '+esc(CHECKED)+'. Jadwal magang dan lomba sering berubah, jadi pastikan lewat tautan resmi sebelum mendaftar.</p>';
+  return h;
+}
+var AG=[
+  ["Info lowongan dan magang","Akun agregator yang rutin memuat lowongan di Kendari dan sekitarnya. Cek kredibilitas tiap lowongan sebelum melamar."],
+  ["Penyelenggara lomba","Akun resmi panitia lomba mahasiswa di Sultra. Pengumuman edisi baru biasanya muncul di sini lebih dulu."],
+  ["Instansi dan kampus","Pengumuman program, kerja sama kampus, dan kegiatan resmi."]
+];
+function acct(a){
+  return '<a class="acct" href="https://www.instagram.com/'+esc(a.h)+'/" target="_blank" rel="noopener noreferrer" aria-label="Buka @'+esc(a.h)+' di Instagram">'+
+  '<div class="a-main"><span class="kind k-'+esc(a.k)+'"><i></i>'+esc(a.kl)+'</span><div class="a-handle">@'+esc(a.h)+'</div><div class="org">'+esc(a.d)+'</div></div>'+I_EXT+'</a>';
+}
+function accountsHtml(){
+  var h='<p class="count">'+ACCOUNTS.length+' akun yang bisa dipantau</p>';
+  AG.forEach(function(g){
+    var list=ACCOUNTS.filter(function(a){return a.g===g[0]});
+    if(!list.length)return;
+    h+='<section><h2 class="group">'+esc(g[0])+'</h2><p class="group-note">'+esc(g[1])+'</p><div class="panel">'+list.map(acct).join("")+'</div></section>';
+  });
+  h+='<p class="note">Instagram tidak mengizinkan pembacaan postingan secara otomatis, jadi isi postingan tidak ikut dikumpulkan di sini. Akun-akun ini terkonfirmasi ada lewat pencarian publik dan halaman penyelenggara, dicek '+esc(CHECKED)+'. Rekrutmen resmi tidak memungut biaya, jadi waspadai lowongan yang meminta pembayaran.</p>';
+  return h;
+}
+function draw(){
+  $("list").innerHTML=st.view==="C"?accountsHtml():listHtml();
+  document.body.classList.toggle("view-b",st.view!=="A");
+  var n=savedCount();
+  Array.prototype.forEach.call(document.querySelectorAll(".cnt"),function(b){b.hidden=!n;b.textContent=n});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){b.setAttribute("aria-current",b.dataset.view===st.view?"page":"false")});
+  drawFilters();
+}
+function toggleSave(id){
+  st.saved[id]=!st.saved[id];
+  toast(st.saved[id]?"Tersimpan":"Dihapus dari simpanan");
+  draw();
+}
+function isOpen(){return $("ov").classList.contains("open")}
+function openSheet(id){
+  var o=DATA.filter(function(x){return x.id==id})[0];
+  if(!isOpen())st.last=document.activeElement;
+  $("sheet").innerHTML='<div class="d-top"><span class="kind k-'+o.t+'"><i></i>'+o.t+'</span><button class="close" id="cl" aria-label="Tutup">'+I_X+'</button></div>'+
+  '<h2 id="st">'+esc(o.title)+'</h2>'+
+  '<div class="d-org">'+esc(o.org)+'</div>'+
+  '<div class="d-loc">'+I_PIN+esc(o.loc)+'</div>'+
+  '<div class="sched'+(o.open?' on':'')+'"><b>Batas daftar</b>'+esc(o.batas)+'</div>'+
+  '<dl class="facts"><div><dt>Durasi</dt><dd>'+esc(o.dur)+'</dd></div><div><dt>Imbalan</dt><dd>'+esc(o.pay)+'</dd></div><div><dt>Status</dt><dd>'+(o.v?'Terverifikasi':'Belum diverifikasi')+'</dd></div></dl>'+
+  '<h4>Tentang peluang ini</h4><p>'+esc(o.desc)+'</p>'+
+  '<h4>Persyaratan</h4><ul>'+o.req.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul>'+
+  (o.ig&&o.ig.length?'<h4>Akun Instagram</h4><p>'+o.ig.map(function(h){return '<a href="https://www.instagram.com/'+esc(h)+'/" target="_blank" rel="noopener noreferrer">@'+esc(h)+'</a>'}).join(' &nbsp; ')+'</p>':'')+
+  '<h4>Sumber</h4><p><a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer">'+esc(o.src)+'</a></p>'+
+  (o.v?'':'<div class="warn">Peluang ini belum diverifikasi. Periksa penyelenggara sebelum mengirim data pribadi.</div>')+
+  '<button class="link-btn" id="rp">Laporkan listing ini</button>'+
+  '<div class="actions"><button class="btn" id="sv" aria-pressed="'+(!!st.saved[o.id])+'">'+(st.saved[o.id]?'Hapus simpanan':'Simpan')+'</button><button class="btn primary" id="ap">'+(o.open?'Daftar':'Cek info resmi')+'</button></div>';
+  $("ov").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("cl").focus();
+  $("cl").onclick=closeSheet;
+  $("sv").onclick=function(){toggleSave(o.id);openSheet(o.id)};
+  $("ap").onclick=function(){window.open(o.url,"_blank","noopener,noreferrer")};
+  $("rp").onclick=function(){toast("Laporan terkirim ke tim verifikasi")};
+}
+function closeSheet(){
+  $("ov").classList.remove("open");
+  document.body.style.overflow="";
+  if(st.last&&st.last.focus)st.last.focus();
+}
+document.addEventListener("click",function(e){
+  if(e.target===$("ov")){closeSheet();return}
+  var t=e.target.closest("button");
+  if(t&&t.dataset.t){st.type=t.dataset.t;draw();return}
+  if(t&&t.dataset.m){st.maj=t.dataset.m;draw();return}
+  if(t&&t.dataset.view){st.view=t.dataset.view;draw();window.scrollTo(0,0);return}
+  if(t&&t.dataset.reset){st.type="Semua";st.maj="Semua jurusan";st.q="";$("q").value="";draw();return}
+  if(t&&t.classList.contains("save")){toggleSave(t.dataset.s);return}
+  var it=e.target.closest(".item");
+  if(it&&!isOpen())openSheet(it.dataset.id);
+});
+document.addEventListener("keydown",function(e){
+  if(!isOpen())return;
+  if(e.key==="Escape"){closeSheet();return}
+  if(e.key==="Tab"){
+    var f=$("sheet").querySelectorAll("button,a[href]");
+    if(!f.length)return;
+    var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+$("q").addEventListener("input",function(e){st.q=e.target.value;draw()});
+draw();
+</script>
+</body>
+</html>
